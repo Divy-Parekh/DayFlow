@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  HR
+  EMPLOYEE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LEAVE
+  HALF_DAY
+}
+
+enum SessionType {
+  WORK
+  BREAK
+}
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+enum LeaveType {
+  PAID
+  SICK
+  UNPAID
+  CASUAL
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  employeeId   String    @unique @map("employee_id")
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         Role      @default(EMPLOYEE)
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  employee     Employee?
+  notifications Notification[]
+  tempPassword String?   @map("temp_password")
+
+  @@map("users")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model Employee {
+  id            String       @id @default(uuid())
+  userId        String       @unique @map("user_id")
+  firstName     String       @map("first_name")
+  lastName      String       @map("last_name")
+  company       String
+  department    String
+  designation   String
+  managerId     String?      @map("manager_id")
+  phone         String?
+  address       String?
+  bio           String?      @db.Text
+  skills        Json?
+  certificates  Json?
+  dateOfJoining DateTime     @map("doj")
+  profileImage  String?      @map("profile_image")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  manager       Employee?    @relation("ManagerSubordinates", fields: [managerId], references: [id])
+  subordinates  Employee[]   @relation("ManagerSubordinates")
+  attendance    Attendance[]
+  leaves        Leave[]
+  salary        Salary?
+
+  @@map("employees")
+}
+
+model Attendance {
+  id          String           @id @default(uuid())
+  employeeId  String           @map("employee_id")
+  date        DateTime         @db.Date
+  checkIn     DateTime?        @map("check_in")
+  checkOut    DateTime?        @map("check_out")
+  workHours   Float?           @map("work_hours")
+  breakHours  Float?           @map("break_hours")
+  status      AttendanceStatus @default(PRESENT)
+  notes       String?
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  employee    Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  sessions    AttendanceSession[]
+
+  @@unique([employeeId, date])
+  @@map("attendance")
+}
+
+model AttendanceSession {
+  id           String      @id @default(uuid())
+  attendanceId String      @map("attendance_id")
+  checkIn      DateTime    @map("check_in")
+  checkOut     DateTime?   @map("check_out")
+  type         SessionType @default(WORK)
+  duration     Float?
+  
+  attendance   Attendance  @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+
+  @@map("attendance_sessions")
+}
+
+model Leave {
+  id            String      @id @default(uuid())
+  employeeId    String      @map("employee_id")
+  type          LeaveType
+  startDate     DateTime    @map("start_date") @db.Date
+  endDate       DateTime    @map("end_date") @db.Date
+  status        LeaveStatus @default(PENDING)
+  reason        String?
+  remarks       String?
+  attachmentUrl String?     @map("attachment_url")
+  approvedBy    String?     @map("approved_by")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  employee      Employee    @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("leaves")
+}
+
+model Salary {
+  id            String   @id @default(uuid())
+  employeeId    String   @unique @map("employee_id")
+  monthlyWage   Int      @map("monthly_wage")
+  yearlyWage    Int      @map("yearly_wage")
+  components    Json?
+  pfRate        Float?   @map("pf_rate")
+  taxDeduction  Int?     @map("tax_deduction")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  employee      Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("salary")
+}

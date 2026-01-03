@@ -1,0 +1,168 @@
+/* Employees Page Styles */
+.employees-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.filters-bar {
+    display: flex;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+    background: var(--surface);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+/* Filters Bar & Search */
+.search-box {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-group {
+    min-width: 200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon-wrapper,
+.filter-icon-wrapper {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    font-size: 1.1rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.form-input.pl-10,
+.form-select.pl-10 {
+    padding-left: 2.5rem;
+    /* Space for icon */
+}
+
+/* Employees Grid */
+.employees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-6);
+}
+
+.employee-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all var(--transition-base);
+    position: relative;
+    backdrop-filter: blur(20px);
+}
+
+.employee-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-500);
+}
+
+.employee-header {
+    position: relative;
+    margin-bottom: var(--spacing-4);
+}
+
+.employee-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--surface);
+    border-radius: var(--radius-full);
+    padding: 2px;
+}
+
+.status-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background: var(--success);
+    border: 2px solid var(--surface);
+}
+
+.status-dot.inactive {
+    background: var(--text-tertiary);
+}
+
+.employee-info {
+    margin-bottom: var(--spacing-5);
+}
+
+.employee-name {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-1);
+}
+
+.employee-designation {
+    font-size: var(--font-size-sm);
+    color: var(--primary-400);
+    margin-bottom: var(--spacing-1);
+}
+
+.employee-id {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    font-family: monospace;
+    background: var(--surface-elevated);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.employee-meta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-5);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    justify-content: center;
+}
+
+.meta-icon {
+    opacity: 0.7;
+}
+
+.employee-actions {
+    display: flex;
+    gap: var(--spacing-2);
+    width: 100%;
+}
+
+.employee-actions .btn {
+    flex: 1;
+}
+
+.employee-actions .btn-ghost {
+    flex: 0;
+    padding: var(--spacing-2) var(--spacing-3);
+}

@@ -1,0 +1,238 @@
+/* Profile Page Styles */
+.profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: var(--spacing-8);
+}
+
+.profile-header-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    margin-bottom: var(--spacing-6);
+    position: relative;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-cover {
+    height: 150px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-600));
+}
+
+.profile-header-content {
+    padding: 0 var(--spacing-6) var(--spacing-6);
+    display: flex;
+    gap: var(--spacing-6);
+    align-items: flex-end;
+    margin-top: -60px;
+}
+
+.profile-avatar-section {
+    position: relative;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 4px solid var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.profile-info-main {
+    flex: 1;
+    padding-bottom: var(--spacing-2);
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-1);
+}
+
+.profile-name-row h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.profile-role {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-3);
+}
+
+.profile-meta {
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+}
+
+.profile-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Tabs */
+.profile-tabs {
+    display: flex;
+    gap: var(--spacing-1);
+    padding: 0 var(--spacing-6);
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-subtle);
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4) var(--spacing-4);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--primary);
+    background: var(--surface-hover);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--surface);
+}
+
+/* Sections */
+.profile-content {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.section-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+}
+
+.section-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--spacing-4);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-3);
+}
+
+/* Skills */
+.skills-container {
+    min-height: 50px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+}
+
+.skill-tag {
+    background: var(--primary-100);
+    color: var(--primary-700);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.skills-edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+}
+
+.skill-input-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    background: var(--surface-subtle);
+    padding: var(--spacing-1);
+    border-radius: var(--radius);
+}
+
+/* Salary */
+.salary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-6);
+}
+
+.salary-item {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-4);
+    background: var(--surface-subtle);
+    border-radius: var(--radius);
+}
+
+.salary-item .label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.salary-item .value {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Utils */
+.btn-icon {
+    padding: var(--spacing-2);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background: var(--surface-hover);
+    color: var(--primary);
+}
+
+.edit-actions {
+    display: flex;
+    gap: var(--spacing-2);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
